@@ -51,7 +51,7 @@ dialog button{position:absolute;background:none;border:1px solid #fff5;color:#ff
 <div class="hero"><div class="wrap"><h1>Mundurowi Dzieciom</h1><p>Spływ charytatywny ze Skwierzyny. Pomagamy dalej!</p><a class="btn" href="#aktualnosci">Zobacz, jak pomagamy</a></div>
 <svg class="wave" viewBox="0 0 1440 140" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70c120-60 240-60 360 0s240 60 360 0 240-60 360 0 240 60 360 0V140H0z"/></svg></div>
 
-<section id="aktualnosci"><div class="wrap news"><img class="rv" src="https://i.postimg.cc/J4DG9pHY/821523364-122165510414811220-7345145248570807035-n.jpg" alt="Przekazanie darów dla Domu Dziecka w Gorzowie Wielkopolskim" loading="lazy">
+<section id="aktualnosci"><div class="wrap news"><img class="rv" referrerpolicy="no-referrer" src="https://i.postimg.cc/J4DG9pHY/821523364-122165510414811220-7345145248570807035-n.jpg" alt="Przekazanie darów dla Domu Dziecka w Gorzowie Wielkopolskim" loading="lazy">
 <div class="rv"><h2>Pomoc trafiła do dzieci</h2>
 <p>17 września przekazaliśmy do Domu Dziecka w Gorzowie Wielkopolskim artykuły zakupione ze środków zebranych podczas tegorocznej akcji „Mundurowi Dzieciom”.</p>
 <p>Przekazaliśmy artykuły turystyczne oraz środki chemiczne, zgodnie z potrzebami placówki.</p>
@@ -64,13 +64,15 @@ dialog button{position:absolute;background:none;border:1px solid #fff5;color:#ff
 <p style="margin-top:1rem">Gorzowska 36, 66-440 Skwierzyna<br>gmina Skwierzyna</p></div></div></section>
 </main>
 <footer><div class="wrap">© 2026 Spływ charytatywny „Mundurowi Dzieciom”</div></footer>
-<dialog id="lb" aria-label="Podgląd zdjęcia"><button class="x" aria-label="Zamknij">×</button><button class="p" aria-label="Poprzednie">‹</button><img alt="Zdjęcie ze spływu"><button class="n" aria-label="Następne">›</button></dialog>
+<dialog id="lb" aria-label="Podgląd zdjęcia"><button class="x" aria-label="Zamknij">×</button><button class="p" aria-label="Poprzednie">‹</button><img referrerpolicy="no-referrer" alt="Zdjęcie ze spływu"><button class="n" aria-label="Następne">›</button></dialog>
 <script>
 const P=["0y7rNrfL/721575138-122158633076811220-5405851458258817465","x1LqdqRx/724153456-122158632800811220-6842948294234756676","W10t4tnf/724165261-122158632752811220-2116923622290261250","qv2g7gLW/724165261-122158633046811220-3151218196412083211","mg7hrhw5/724175178-122158632872811220-817682027620926814","Bn2tvtg7/724313273-122158632926811220-2503883120594870366","htVhGhr6/724459251-122158632956811220-1325752724380146388","x1LqdqR5/725278785-122158632716811220-5235328497904445435"].map(s=>`https://i.postimg.cc/${s}-n.jpg`);
-const g=document.getElementById('gal');
-P.forEach((u,n)=>g.insertAdjacentHTML('beforeend',`<button class="rv" aria-label="Powiększ zdjęcie ${n+1}"><img src="${u}" alt="Zdjęcie ze spływu charytatywnego ${n+1}" loading="lazy"></button>`));
+const g=document.getElementById('gal');let L0;
+P.forEach((u,n)=>g.insertAdjacentHTML('beforeend',`<button class="rv" aria-label="Powiększ zdjęcie ${n+1}"><img referrerpolicy="no-referrer" src="${u}" alt="Zdjęcie ze spływu charytatywnego ${n+1}"></button>`));
+L0=[...g.querySelectorAll("img")];
+L0.forEach((el,n)=>{el.onerror=()=>{if(!el.dataset.r){el.dataset.r=1;el.src="https://wsrv.nl/?url="+encodeURIComponent(P[n])}else if(el.dataset.r==1){el.dataset.r=2;el.src=P[n]+"?v="+Date.now()}else el.closest("button").style.display="none"}});
 const dlg=document.getElementById('lb'),im=dlg.querySelector('img'),L=[...g.children];let i=0;
-const show=n=>{i=(n+L.length)%L.length;im.src=P[i]};
+const show=n=>{i=(n+L.length)%L.length;im.src=L[i].querySelector('img').currentSrc||P[i]};
 L.forEach((b,n)=>b.onclick=()=>{show(n);dlg.showModal()});
 dlg.querySelector('.x').onclick=()=>dlg.close();dlg.querySelector('.p').onclick=()=>show(i-1);dlg.querySelector('.n').onclick=()=>show(i+1);
 dlg.onclick=e=>{if(e.target===dlg)dlg.close()};
